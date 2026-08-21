@@ -5,8 +5,8 @@
 
 本仓库为华傲数据笔试考核（2026）的完整交付物，包含：
 
-1. **完整 Git 提交历史**：10 轮开发 + 1 次分支合并，全程逐轮提交，保留分支修改历史（见 [Git 提交记录](#git-提交记录)）；
-2. **标准化 JSONL 过程记录**：[AI开发考核_杜凡_日志统计分析工具.jsonl](./AI开发考核_杜凡_日志统计分析工具.jsonl)（10 轮，每轮与 commit 一一对应）；
+1. **完整 Git 提交历史**：11 轮开发 + 1 次分支合并，全程逐轮提交，保留分支修改历史（见 [Git 提交记录](#git-提交记录)）；
+2. **标准化 JSONL 过程记录**：[AI开发考核_杜凡_日志统计分析工具.jsonl](./AI开发考核_杜凡_日志统计分析工具.jsonl)（11 轮，每轮与 commit 一一对应）；
 3. **本 README**：完整描述开发过程，包括选题说明、提示词产生方法、JSONL 生成方法、过程中遇到的问题与解决方法。
 
 ---
@@ -114,7 +114,7 @@ docker run --rm -v "$PWD/sample:/logs" log-stats /logs/access.log --json --top 5
 4. **先功能后工程化**：先跑通核心链路，再补测试、示例、Docker，最后做一轮专门"审核纠错"；
 5. **每轮闭环验证**：每轮提示词之后，人工（考生）审核智能体产出 → 运行验证 → 通过后立即 git commit，形成"提示词 → 产出 → 验证 → 提交"闭环，保证 JSONL 与 commit 一一对应。
 
-### 2.2 提示词清单（10 轮）
+### 2.2 提示词清单（11 轮）
 
 | 轮次 | 提示词主题 | 对应 commit |
 | --- | --- | --- |
@@ -128,6 +128,7 @@ docker run --rm -v "$PWD/sample:/logs" log-stats /logs/access.log --json --top 5
 | 8 | 示例日志与确定性生成脚本 | `8a82a89` |
 | 9 | Dockerfile 容器化部署 | `9447841` |
 | 10 | 代码审核与纠错（--top 校验 / 中文对齐 / 测试脚本） | `18bc11f` |
+| 11 | 验收审查：补交被 .gitignore 误忽略的测试夹具文件 | `4497b76` |
 
 完整提示词原文见 [JSONL 过程记录](./AI开发考核_杜凡_日志统计分析工具.jsonl) 的 `prompt_content` 字段。
 
@@ -162,7 +163,7 @@ node scripts/gen-jsonl.js   # 重新生成 AI开发考核_杜凡_日志统计分
 
 ### 3.3 格式合规性自查
 
-- ✅ 每行一条独立 JSON，共 10 轮（round_id 1~10，唯一递增）；
+- ✅ 每行一条独立 JSON，共 11 轮（round_id 1~11，唯一递增）；
 - ✅ `modify_diff` 为每轮 commit 的真实 diff（`git show` 输出），非手工拼写；
 - ✅ `commit_hash` 与 git 提交一一对应，可在仓库中直接追溯；
 - ✅ `modify_time` 为对应 commit 的提交时间（`YYYY-MM-DD HH:MM:SS`）；
@@ -189,6 +190,10 @@ node scripts/gen-jsonl.js   # 重新生成 AI开发考核_杜凡_日志统计分
 ### 5.1 提交历史（完整保留，未做任何 squash / 改写）
 
 ```
+* 558f09a docs: JSONL补充第11轮记录(夹具修复)并重新生成
+* 4497b76 fix: 补交测试夹具文件(.gitignore的*.log规则误忽略)
+* 0e7e46b docs: 完善README(选题/提示词方法/JSONL生成方法/问题与解决/使用说明)
+* 724d549 docs: AI开发考核JSONL过程记录及可复现生成脚本
 *   72e5b83 merge: 合并 feature/log-analyzer 分支到 main        ← 分支合并(保留历史)
 |\
 | * 18bc11f fix: 代码审核纠错(--top参数校验/中文对齐/npm test脚本)
@@ -204,11 +209,11 @@ node scripts/gen-jsonl.js   # 重新生成 AI开发考核_杜凡_日志统计分
 * f0ffb4e first commit
 ```
 
-> 开发在 `main` 与 `feature/log-analyzer` 两个分支上进行：前 6 轮在 main 顺序提交，第 7~10 轮在功能分支完成，最后 `--no-ff` 合并回 main，完整保留分支修改历史。
+> 开发在 `main` 与 `feature/log-analyzer` 两个分支上进行：前 6 轮在 main 顺序提交，第 7~10 轮在功能分支完成，最后 `--no-ff` 合并回 main；第 11 轮为克隆验收发现的修复，直接在 main 提交。完整保留分支修改历史。
 
 ### 5.2 JSONL 与 commit 对应关系
 
-每轮交互 → 一个 commit → 一条 JSONL 记录（`commit_hash` 字段可直接在仓库追溯），10 轮记录与 10 个提交一一对应，合并提交（`72e5b83`）不涉及智能体交互，故不产生记录。
+每轮交互 → 一个 commit → 一条 JSONL 记录（`commit_hash` 字段可直接在仓库追溯），11 轮记录与 11 个提交一一对应，合并提交（`72e5b83`）不涉及智能体交互，故不产生记录。
 
 ---
 
@@ -216,7 +221,7 @@ node scripts/gen-jsonl.js   # 重新生成 AI开发考核_杜凡_日志统计分
 
 ```
 .
-├── AI开发考核_杜凡_日志统计分析工具.jsonl   # 考核 JSONL 过程记录 (10轮)
+├── AI开发考核_杜凡_日志统计分析工具.jsonl   # 考核 JSONL 过程记录 (11轮)
 ├── Dockerfile                              # 容器化部署
 ├── README.md                               # 本文件 (开发过程说明)
 ├── package.json                            # 项目定义 (零第三方依赖)
