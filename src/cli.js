@@ -67,7 +67,11 @@ function parseArgs(argv) {
         if (v === undefined) {
           throw new UsageError('--top 需要一个数字参数');
         }
-        opts.top = Number(v);
+        const n = Number(v);
+        if (!Number.isInteger(n) || n <= 0) {
+          throw new UsageError(`--top 必须为正整数, 收到: ${v}`);
+        }
+        opts.top = n;
         i += 1;
         break;
       }

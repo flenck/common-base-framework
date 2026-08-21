@@ -69,3 +69,9 @@ test('未知选项退出码为 2', () => {
   const r = run([FIXTURE, '--bogus']);
   assert.equal(r.status, 2);
 });
+
+test('--top 非法值(非数字/0/负数)退出码为 2', () => {
+  assert.equal(run([FIXTURE, '--top', 'abc']).status, 2);
+  assert.equal(run([FIXTURE, '--top', '0']).status, 2);
+  assert.equal(run([FIXTURE, '--top', '-5']).status, 2);
+});
