@@ -17,10 +17,26 @@ export function formatBytes(n) {
   return `${v >= 10 || i === 0 ? Math.round(v) : v.toFixed(1)} ${units[i]}`;
 }
 
+/** 字符串显示宽度: CJK 全角字符按 2 列计 */
+function displayWidth(s) {
+  let w = 0;
+  for (const ch of s) {
+    w += /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/.test(ch)
+      ? 2
+      : 1;
+  }
+  return w;
+}
+
+/** 按显示宽度补齐空格 (避免中文标签列错位) */
+function padEnd(s, n) {
+  return s + ' '.repeat(Math.max(0, n - displayWidth(s)));
+}
+
 /** 输出文本报告 */
 export function formatText(stats, { top = 10 } = {}) {
   const L = [];
-  const line = (k, v) => L.push(`  ${k.padEnd(12)}: ${v}`);
+  const line = (k, v) => L.push(`  ${padEnd(k, 14)}: ${v}`);
 
   L.push('========== 访问日志统计分析报告 ==========');
   if (stats.timeRange) {
@@ -60,14 +76,14 @@ export function formatText(stats, { top = 10 } = {}) {
   L.push('');
   L.push(`-- Top ${top} IP --`);
   for (const { key, count } of stats.topIPs) {
-    L.push(`  ${key.padEnd(39)} ${String(count).padStart(6)}`);
+    L.push(`  ${padEnd(key, 39)} ${String(count).padStart(6)}`);
   }
 
   L.push('');
   L.push(`-- Top ${top} 路径 --`);
   for (const { key, count } of stats.topPaths) {
-    const path = key.length > 60 ? `${key.slice(0, 57)}...` : key;
-    L.push(`  ${path.padEnd(63)} ${String(count).padStart(6)}`);
+    const path = displayWidth(key) > 60 ? `${key.slice(0, 54)}...` : key;
+    L.push(`  ${padEnd(path, 63)} ${String(count).padStart(6)}`);
   }
 
   return L.join('\n');
