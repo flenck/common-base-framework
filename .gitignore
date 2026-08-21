@@ -12,6 +12,8 @@ logs/
 
 # 示例日志为项目演示数据, 需纳入版本管理
 !sample/*.log
+# 测试夹具日志同样需要纳入版本管理
+!test/fixtures/*.log
 
 # 系统文件
 .DS_Store
