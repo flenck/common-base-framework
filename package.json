@@ -1,0 +1,25 @@
+{
+  "name": "log-stats",
+  "version": "1.0.0",
+  "description": "Nginx/通用访问日志统计分析命令行工具",
+  "type": "module",
+  "bin": {
+    "log-stats": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test test/",
+    "demo": "node src/cli.js sample/access.log"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "log",
+    "analyzer",
+    "statistics",
+    "nginx",
+    "cli"
+  ],
+  "license": "MIT"
+}
